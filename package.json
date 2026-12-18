@@ -1,0 +1,38 @@
+{
+  "name": "sajj-backend",
+  "version": "0.1.0",
+  "description": "Accounts, interviews and audio for Sajj. Calls the Modal service for search and answers.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/cookie": "^11.1.6",
+    "docx": "^9.17.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "mammoth": "^1.13.1",
+    "node-html-parser": "^9.0.22",
+    "pg": "^8.23.1",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/sanitize-html": "^2.16.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
